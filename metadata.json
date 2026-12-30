@@ -1,0 +1,5 @@
+{
+  "name": "EmbedKit",
+  "description": "Developer-first embedded KYC/KYB onboarding platform with a visual workflow builder, Theme Studio, embeddable SDK runtime, webhook engine, analytics, and Razorpay billing.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,1709 @@
+
+{
+  "project": {
+    "name": "EmbedKit",
+    "type": "Developer-First Embedded Onboarding Platform",
+    "version": "1.0.0",
+    "description": "A visual onboarding workflow builder and embeddable SDK platform that allows businesses to design, customize, publish, integrate and monitor KYC/KYB onboarding experiences.",
+    "objective": "Build a production-oriented platform with a visual workflow editor, reusable components, customizable themes, secure SDK, workflow execution engine, verification integrations, analytics and developer tools.",
+    "product_model": {
+      "control_plane": "Dashboard for configuring and managing onboarding experiences.",
+      "runtime_plane": "Embeddable SDK that executes published onboarding workflows.",
+      "developer_platform": "APIs, SDK packages, webhooks, API keys and sandbox.",
+      "billing_platform": "Razorpay-powered subscription and payment management."
+    },
+    "principles": [
+      "SOLID principles",
+      "Separation of concerns",
+      "Domain-driven modular architecture",
+      "Composition over inheritance",
+      "Dependency inversion",
+      "Secure by default",
+      "API-first development",
+      "Test-driven development",
+      "Reusable frontend components",
+      "Versioned configuration",
+      "Multi-tenant isolation"
+    ]
+  },
+  "design_system": {
+    "name": "Swiss Design",
+    "visual_direction": "Minimalist Swiss International Typographic Style",
+    "rules": {
+      "background": "#FFFFFF",
+      "secondary_background": "#F7F8FA",
+      "primary_text": "#111827",
+      "secondary_text": "#6B7280",
+      "border": "#E5E7EB",
+      "accent": "#2563EB",
+      "success": "#15803D",
+      "warning": "#D97706",
+      "danger": "#DC2626",
+      "font_heading": "Inter",
+      "font_body": "Inter",
+      "font_code": "JetBrains Mono",
+      "grid": "12-column responsive grid",
+      "spacing_unit": "8px",
+      "border_radius": "4px to 8px",
+      "shadows": "Minimal and functional",
+      "icons": "Do not use Lucide or Lucide React icons. Prefer typography, CSS primitives, custom SVG illustrations and simple geometric symbols.",
+      "layout": "Strict alignment, consistent spacing, strong typography hierarchy and generous whitespace."
+    },
+    "mandatory_rules": [
+      "Maintain equal spacing between equivalent elements.",
+      "Use consistent horizontal and vertical alignment.",
+      "Avoid excessive cards and nested containers.",
+      "Do not use gradient backgrounds.",
+      "Avoid glassmorphism.",
+      "Avoid excessive rounded corners.",
+      "Do not use oversized decorative illustrations.",
+      "Use typography to establish hierarchy.",
+      "Use thin separators instead of unnecessary shadows.",
+      "Keep tables compact and readable.",
+      "Use consistent button heights and input heights.",
+      "Use a maximum of two font families plus a monospace font.",
+      "Make all screens responsive.",
+      "Do not use random spacing values.",
+      "Use CSS variables and design tokens.",
+      "Keep the interface professional and enterprise-ready."
+    ],
+    "spacing": {
+      "xs": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "32px",
+      "2xl": "48px",
+      "3xl": "64px"
+    },
+    "responsive_breakpoints": {
+      "mobile": "640px",
+      "tablet": "768px",
+      "desktop": "1024px",
+      "wide": "1440px"
+    }
+  },
+  "technology_stack": {
+    "frontend": {
+      "framework": "React",
+      "language": "TypeScript",
+      "bundler": "Vite",
+      "styling": "Tailwind CSS",
+      "routing": "React Router",
+      "server_state": "TanStack Query",
+      "client_state": "Zustand",
+      "forms": "React Hook Form",
+      "validation": "Zod",
+      "workflow_editor": "React Flow",
+      "tables": "TanStack Table",
+      "charts": "Recharts",
+      "testing": "Vitest and React Testing Library",
+      "e2e": "Playwright"
+    },
+    "backend": {
+      "framework": "FastAPI",
+      "language": "Python",
+      "validation": "Pydantic v2",
+      "orm": "SQLAlchemy 2",
+      "database": "PostgreSQL",
+      "migrations": "Alembic",
+      "cache": "Redis",
+      "authentication": "JWT access tokens with secure refresh sessions",
+      "password_hashing": "Argon2id",
+      "testing": "Pytest",
+      "api_documentation": "OpenAPI"
+    },
+    "sdk": {
+      "language": "TypeScript",
+      "core": "Framework-independent TypeScript runtime",
+      "react": "React wrapper",
+      "javascript": "Vanilla JavaScript integration",
+      "rendering": "Web Component core with iframe-compatible integration option",
+      "build": "Vite library mode",
+      "package_manager": "npm"
+    },
+    "infrastructure": {
+      "containerization": "Docker",
+      "orchestration": "Docker Compose for local development; OCI deployment architecture",
+      "cloud": "Oracle Cloud Infrastructure",
+      "object_storage": "Cloudflare R2",
+      "reverse_proxy": "Nginx",
+      "ci_cd": "GitHub Actions",
+      "monitoring": "Structured application logs and Prometheus-compatible metrics"
+    },
+    "payment": {
+      "provider": "Razorpay",
+      "integration": "Razorpay Orders API, Standard Checkout and Webhooks",
+      "mode": "Test mode initially",
+      "use_cases": [
+        "Subscription billing",
+        "Plan upgrades",
+        "Payment collection",
+        "Refund management",
+        "Payment reconciliation"
+      ],
+      "restriction": "Never expose Razorpay secret credentials in frontend code."
+    }
+  },
+  "product_roles": {
+    "organization_owner": [
+      "Manage organization",
+      "Manage subscription",
+      "Manage users",
+      "Manage projects",
+      "View billing"
+    ],
+    "admin": [
+      "Manage projects",
+      "Manage team permissions",
+      "Manage integrations",
+      "Manage published flows",
+      "View analytics"
+    ],
+    "developer": [
+      "Manage API keys",
+      "Configure SDK",
+      "Manage webhooks",
+      "Access sandbox",
+      "View integration logs"
+    ],
+    "designer": [
+      "Create workflows",
+      "Configure components",
+      "Customize themes",
+      "Preview onboarding",
+      "Publish approved flows"
+    ],
+    "end_customer": [
+      "Complete onboarding",
+      "Submit required information",
+      "Upload documents",
+      "Complete verification steps",
+      "View onboarding status"
+    ]
+  },
+  "frontend": {
+    "application_structure": {
+      "dashboard": {
+        "routes": [
+          "/login",
+          "/register",
+          "/forgot-password",
+          "/dashboard",
+          "/projects",
+          "/projects/:projectId",
+          "/projects/:projectId/flows",
+          "/projects/:projectId/flows/:flowId/builder",
+          "/projects/:projectId/components",
+          "/projects/:projectId/themes",
+          "/projects/:projectId/integrations",
+          "/projects/:projectId/sdk",
+          "/projects/:projectId/sessions",
+          "/projects/:projectId/analytics",
+          "/projects/:projectId/webhooks",
+          "/projects/:projectId/settings",
+          "/organization/team",
+          "/organization/billing",
+          "/organization/settings"
+        ]
+      }
+    },
+    "layout": {
+      "sidebar": [
+        "Overview",
+        "Projects",
+        "Components",
+        "Integrations",
+        "Analytics",
+        "Developers",
+        "Billing",
+        "Settings"
+      ],
+      "header": [
+        "Organization selector",
+        "Project selector",
+        "Environment selector",
+        "Search",
+        "Notifications",
+        "Profile"
+      ],
+      "environment_options": [
+        "Development",
+        "Sandbox",
+        "Production"
+      ]
+    },
+    "pages": {
+      "dashboard": {
+        "purpose": "Provide an operational overview of EmbedKit.",
+        "sections": [
+          "Project count",
+          "Active onboarding sessions",
+          "Completion rate",
+          "Recent activity",
+          "Recent projects",
+          "API health",
+          "Integration status",
+          "Usage summary"
+        ],
+        "requirements": [
+          "Real API-driven metrics",
+          "Date range filters",
+          "Loading states",
+          "Empty states",
+          "Error states"
+        ]
+      },
+      "projects": {
+        "purpose": "Manage onboarding projects.",
+        "features": [
+          "Create project",
+          "Edit project",
+          "Archive project",
+          "Select environment",
+          "View project details",
+          "Configure allowed domains",
+          "View project activity"
+        ]
+      },
+      "flow_builder": {
+        "purpose": "Create visual onboarding workflows.",
+        "layout": {
+          "left_panel": "Node library",
+          "center_panel": "Interactive workflow canvas",
+          "right_panel": "Node configuration",
+          "top_toolbar": "Flow name, undo, redo, save, validate, preview and publish",
+          "bottom_panel": "Validation errors and workflow execution information"
+        },
+        "node_categories": {
+          "input": [
+            "Text input",
+            "Email input",
+            "Phone input",
+            "Date input",
+            "Address input"
+          ],
+          "identity": [
+            "Document upload",
+            "Document capture",
+            "Selfie capture",
+            "Liveness verification"
+          ],
+          "consent": [
+            "Terms acceptance",
+            "Privacy consent",
+            "Declaration"
+          ],
+          "verification": [
+            "Document OCR",
+            "Document verification",
+            "Identity verification",
+            "Manual review"
+          ],
+          "logic": [
+            "Condition",
+            "Branch",
+            "Merge"
+          ],
+          "control": [
+            "Start",
+            "End",
+            "Redirect",
+            "Retry"
+          ]
+        },
+        "features": [
+          "Drag and drop nodes",
+          "Connect node edges",
+          "Configure node properties",
+          "Node validation",
+          "Zoom and pan",
+          "Undo and redo",
+          "Autosave",
+          "Workflow validation",
+          "Preview mode",
+          "Version history",
+          "Publish flow",
+          "Rollback published version"
+        ],
+        "requirements": [
+          "Persist graph nodes and edges.",
+          "Assign unique IDs to every node.",
+          "Validate node connections.",
+          "Prevent invalid cycles.",
+          "Ensure required nodes are reachable.",
+          "Validate component configuration against schemas.",
+          "Support conditional branches.",
+          "Do not execute unpublished drafts."
+        ]
+      },
+      "component_builder": {
+        "purpose": "Create and configure reusable onboarding components.",
+        "features": [
+          "Component registry",
+          "Component configuration",
+          "Input schemas",
+          "Validation rules",
+          "Field requirements",
+          "Conditional visibility",
+          "Component preview",
+          "Component versioning"
+        ]
+      },
+      "theme_studio": {
+        "purpose": "Allow organizations to customize the embedded experience.",
+        "features": [
+          "Logo upload",
+          "Brand colors",
+          "Typography",
+          "Button styles",
+          "Input styles",
+          "Spacing",
+          "Border radius",
+          "Light theme",
+          "Dark theme",
+          "Mobile preview",
+          "Desktop preview"
+        ],
+        "requirements": [
+          "Validate CSS values.",
+          "Prevent arbitrary unsafe CSS injection.",
+          "Save themes as versioned JSON configurations.",
+          "Provide default theme.",
+          "Allow theme preview before publishing."
+        ]
+      },
+      "sdk_center": {
+        "purpose": "Provide developer integration resources.",
+        "sections": [
+          "Installation",
+          "React integration",
+          "JavaScript integration",
+          "Iframe integration",
+          "Session creation",
+          "API reference",
+          "API key management",
+          "Domain allowlisting",
+          "Environment configuration",
+          "Integration examples"
+        ],
+        "features": [
+          "Copy code snippets",
+          "Generate integration examples",
+          "View SDK versions",
+          "View API documentation",
+          "Rotate API keys",
+          "Test SDK connection"
+        ]
+      },
+      "sandbox": {
+        "purpose": "Provide safe workflow testing without live verification operations.",
+        "features": [
+          "Create test sessions",
+          "Mock verification responses",
+          "Simulate success",
+          "Simulate failure",
+          "Simulate timeout",
+          "Simulate manual review",
+          "Inspect runtime events",
+          "View execution history",
+          "Reset test sessions"
+        ]
+      },
+      "sessions": {
+        "purpose": "Monitor onboarding sessions.",
+        "features": [
+          "Session list",
+          "Session details",
+          "Session status",
+          "Step history",
+          "Verification attempts",
+          "Failure reasons",
+          "Timeline",
+          "Filters",
+          "Search",
+          "Date range"
+        ],
+        "privacy": [
+          "Mask personally identifiable information.",
+          "Restrict sensitive document access.",
+          "Record administrative access."
+        ]
+      },
+      "webhooks": {
+        "purpose": "Configure external application notifications.",
+        "features": [
+          "Create webhook endpoint",
+          "Edit endpoint",
+          "Subscribe to events",
+          "View delivery history",
+          "View delivery response",
+          "Retry failed delivery",
+          "Rotate signing secret",
+          "Disable endpoint"
+        ]
+      },
+      "analytics": {
+        "purpose": "Provide onboarding performance metrics.",
+        "metrics": [
+          "Total sessions",
+          "Completed sessions",
+          "Abandoned sessions",
+          "Completion percentage",
+          "Average completion duration",
+          "Step-level conversion",
+          "Verification failures",
+          "Provider latency",
+          "Webhook delivery success"
+        ],
+        "filters": [
+          "Project",
+          "Environment",
+          "Date range",
+          "Flow version",
+          "Session status"
+        ]
+      },
+      "billing": {
+        "purpose": "Manage EmbedKit subscriptions and payments.",
+        "features": [
+          "Subscription plans",
+          "Current plan",
+          "Usage information",
+          "Upgrade plan",
+          "Downgrade plan",
+          "Create Razorpay order",
+          "Razorpay checkout",
+          "Payment history",
+          "Invoice records",
+          "Refund records"
+        ]
+      }
+    }
+  },
+  "backend": {
+    "architecture": "Modular monolith using FastAPI with domain-oriented modules.",
+    "modules": [
+      {
+        "name": "auth",
+        "responsibilities": [
+          "Registration",
+          "Login",
+          "Logout",
+          "Access token",
+          "Refresh token",
+          "Password reset",
+          "Role validation"
+        ]
+      },
+      {
+        "name": "organizations",
+        "responsibilities": [
+          "Organization management",
+          "Membership management",
+          "Tenant isolation",
+          "Organization settings"
+        ]
+      },
+      {
+        "name": "projects",
+        "responsibilities": [
+          "Project CRUD",
+          "Environment management",
+          "Domain configuration"
+        ]
+      },
+      {
+        "name": "flows",
+        "responsibilities": [
+          "Flow creation",
+          "Graph persistence",
+          "Graph validation",
+          "Flow versioning",
+          "Publishing",
+          "Rollback"
+        ]
+      },
+      {
+        "name": "components",
+        "responsibilities": [
+          "Component registry",
+          "Component schemas",
+          "Component validation",
+          "Configuration management"
+        ]
+      },
+      {
+        "name": "themes",
+        "responsibilities": [
+          "Theme configuration",
+          "Brand assets",
+          "Theme validation",
+          "Theme versioning"
+        ]
+      },
+      {
+        "name": "sessions",
+        "responsibilities": [
+          "Session creation",
+          "Session expiry",
+          "Session resumption",
+          "Session lifecycle",
+          "Session history"
+        ]
+      },
+      {
+        "name": "runtime",
+        "responsibilities": [
+          "Workflow interpretation",
+          "Node execution",
+          "Branch evaluation",
+          "Step transitions",
+          "Runtime validation"
+        ]
+      },
+      {
+        "name": "verification",
+        "responsibilities": [
+          "Provider adapters",
+          "Verification orchestration",
+          "Verification attempts",
+          "Provider response normalization"
+        ]
+      },
+      {
+        "name": "storage",
+        "responsibilities": [
+          "Presigned upload URLs",
+          "File metadata",
+          "Object storage",
+          "Secure file access",
+          "Retention management"
+        ]
+      },
+      {
+        "name": "webhooks",
+        "responsibilities": [
+          "Event publishing",
+          "Webhook signing",
+          "Delivery",
+          "Retry",
+          "Delivery logs"
+        ]
+      },
+      {
+        "name": "analytics",
+        "responsibilities": [
+          "Event collection",
+          "Metric aggregation",
+          "Funnel analysis",
+          "Reporting"
+        ]
+      },
+      {
+        "name": "billing",
+        "responsibilities": [
+          "Plan management",
+          "Razorpay order creation",
+          "Payment verification",
+          "Subscription management",
+          "Webhook processing",
+          "Refund management"
+        ]
+      },
+      {
+        "name": "audit",
+        "responsibilities": [
+          "Administrative audit logs",
+          "Sensitive access records",
+          "Security events"
+        ]
+      }
+    ],
+    "domain_layer": {
+      "entities": [
+        "Organization",
+        "User",
+        "Project",
+        "Flow",
+        "FlowVersion",
+        "ComponentDefinition",
+        "Theme",
+        "OnboardingSession",
+        "SessionStep",
+        "VerificationAttempt",
+        "UploadedDocument",
+        "WebhookEndpoint",
+        "WebhookDelivery",
+        "Payment",
+        "Subscription",
+        "AuditLog"
+      ],
+      "repositories": "Define repository interfaces in domain/application boundaries and implement SQLAlchemy repositories in infrastructure.",
+      "services": "Keep business rules inside application/domain services.",
+      "schemas": "Use Pydantic request, response and internal data models.",
+      "dependencies": "Use FastAPI dependency injection for authentication, authorization, repositories and services."
+    },
+    "design_patterns": [
+      {
+        "pattern": "Factory",
+        "usage": "Create the appropriate verification provider."
+      },
+      {
+        "pattern": "Strategy",
+        "usage": "Select verification, retry and execution strategies."
+      },
+      {
+        "pattern": "Adapter",
+        "usage": "Normalize external provider APIs."
+      },
+      {
+        "pattern": "State",
+        "usage": "Control valid onboarding and payment lifecycle transitions."
+      },
+      {
+        "pattern": "Observer",
+        "usage": "Publish domain events and trigger webhook processing."
+      },
+      {
+        "pattern": "Repository",
+        "usage": "Abstract database persistence."
+      },
+      {
+        "pattern": "Builder",
+        "usage": "Construct and validate workflow definitions."
+      },
+      {
+        "pattern": "Specification",
+        "usage": "Evaluate conditional workflow rules."
+      },
+      {
+        "pattern": "Singleton",
+        "usage": "Manage application-scoped database and configuration resources."
+      },
+      {
+        "pattern": "Dependency Injection",
+        "usage": "Inject services and infrastructure dependencies."
+      }
+    ]
+  },
+  "workflow_engine": {
+    "format": "Versioned JSON graph containing nodes and edges.",
+    "node_structure": {
+      "id": "Unique node identifier",
+      "type": "Component type",
+      "configuration": {},
+      "validation": {},
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "edge_structure": {
+      "id": "Unique edge identifier",
+      "source": "Source node ID",
+      "target": "Target node ID",
+      "condition": null
+    },
+    "algorithms": [
+      {
+        "name": "Graph validation",
+        "algorithm": "Validate node IDs, types, edges, required connections and configuration schemas."
+      },
+      {
+        "name": "Cycle detection",
+        "algorithm": "Use DFS coloring or strongly connected component analysis to detect invalid cycles."
+      },
+      {
+        "name": "Topological traversal",
+        "algorithm": "Use Kahn's algorithm for ordering acyclic workflow dependencies."
+      },
+      {
+        "name": "Conditional evaluation",
+        "algorithm": "Evaluate a safe allowlisted expression tree without eval or arbitrary code execution."
+      },
+      {
+        "name": "Runtime execution",
+        "algorithm": "Resolve the current node, execute its handler, persist the result and transition to the next node."
+      },
+      {
+        "name": "Session state transition",
+        "algorithm": "Validate current state and requested transition before persistence."
+      }
+    ],
+    "requirements": [
+      "Published flow versions must be immutable.",
+      "Draft and published configurations must be separate.",
+      "Runtime must resolve a specific published version.",
+      "Persist execution state for session resumption.",
+      "Prevent unauthorized transition requests.",
+      "Support retries with defined limits.",
+      "Handle timeouts.",
+      "Prevent duplicate node execution using idempotency keys.",
+      "Record execution events.",
+      "Support manual review."
+    ]
+  },
+  "database": {
+    "engine": "PostgreSQL",
+    "strategy": "Relational tables with JSONB for flexible versioned configuration.",
+    "tables": {
+      "organizations": [
+        "id UUID PRIMARY KEY",
+        "name",
+        "slug UNIQUE",
+        "created_at",
+        "updated_at"
+      ],
+      "users": [
+        "id UUID PRIMARY KEY",
+        "email UNIQUE",
+        "password_hash",
+        "full_name",
+        "is_active",
+        "created_at"
+      ],
+      "organization_members": [
+        "id UUID PRIMARY KEY",
+        "organization_id FK",
+        "user_id FK",
+        "role",
+        "created_at",
+        "UNIQUE organization_id,user_id"
+      ],
+      "projects": [
+        "id UUID PRIMARY KEY",
+        "organization_id FK",
+        "name",
+        "slug",
+        "created_at"
+      ],
+      "environments": [
+        "id UUID PRIMARY KEY",
+        "project_id FK",
+        "name",
+        "created_at"
+      ],
+      "flows": [
+        "id UUID PRIMARY KEY",
+        "project_id FK",
+        "name",
+        "description",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "flow_versions": [
+        "id UUID PRIMARY KEY",
+        "flow_id FK",
+        "version_number",
+        "definition JSONB",
+        "status",
+        "published_at",
+        "created_at",
+        "UNIQUE flow_id,version_number"
+      ],
+      "component_definitions": [
+        "id UUID PRIMARY KEY",
+        "project_id FK NULLABLE",
+        "name",
+        "component_type",
+        "schema JSONB",
+        "version",
+        "created_at"
+      ],
+      "themes": [
+        "id UUID PRIMARY KEY",
+        "project_id FK",
+        "name",
+        "configuration JSONB",
+        "version",
+        "created_at"
+      ],
+      "onboarding_sessions": [
+        "id UUID PRIMARY KEY",
+        "project_id FK",
+        "flow_version_id FK",
+        "external_reference",
+        "status",
+        "current_node_id",
+        "expires_at",
+        "created_at",
+        "updated_at"
+      ],
+      "session_steps": [
+        "id UUID PRIMARY KEY",
+        "session_id FK",
+        "node_id",
+        "status",
+        "input_data JSONB",
+        "output_data JSONB",
+        "started_at",
+        "completed_at"
+      ],
+      "session_events": [
+        "id UUID PRIMARY KEY",
+        "session_id FK",
+        "event_type",
+        "metadata JSONB",
+        "created_at"
+      ],
+      "verification_attempts": [
+        "id UUID PRIMARY KEY",
+        "session_id FK",
+        "provider",
+        "verification_type",
+        "status",
+        "provider_reference",
+        "result JSONB",
+        "created_at"
+      ],
+      "uploaded_documents": [
+        "id UUID PRIMARY KEY",
+        "session_id FK",
+        "storage_key",
+        "file_type",
+        "file_size",
+        "checksum",
+        "status",
+        "created_at"
+      ],
+      "api_keys": [
+        "id UUID PRIMARY KEY",
+        "project_id FK",
+        "key_prefix",
+        "key_hash",
+        "environment",
+        "permissions JSONB",
+        "revoked_at",
+        "created_at"
+      ],
+      "webhook_endpoints": [
+        "id UUID PRIMARY KEY",
+        "project_id FK",
+        "url",
+        "signing_secret_encrypted",
+        "event_types JSONB",
+        "is_active",
+        "created_at"
+      ],
+      "webhook_deliveries": [
+        "id UUID PRIMARY KEY",
+        "endpoint_id FK",
+        "event_id",
+        "status",
+        "attempt_count",
+        "next_attempt_at",
+        "response_status",
+        "created_at"
+      ],
+      "subscriptions": [
+        "id UUID PRIMARY KEY",
+        "organization_id FK",
+        "plan_id",
+        "provider",
+        "provider_subscription_id",
+        "status",
+        "current_period_start",
+        "current_period_end",
+        "created_at"
+      ],
+      "payments": [
+        "id UUID PRIMARY KEY",
+        "organization_id FK",
+        "subscription_id FK NULLABLE",
+        "provider",
+        "provider_order_id",
+        "provider_payment_id",
+        "amount",
+        "currency",
+        "status",
+        "created_at"
+      ],
+      "audit_logs": [
+        "id UUID PRIMARY KEY",
+        "organization_id FK",
+        "actor_id FK NULLABLE",
+        "action",
+        "resource_type",
+        "resource_id",
+        "metadata JSONB",
+        "created_at"
+      ]
+    },
+    "requirements": [
+      "Create Alembic migrations.",
+      "Use UUID identifiers.",
+      "Use timezone-aware timestamps.",
+      "Add foreign key constraints.",
+      "Add indexes for frequently filtered columns.",
+      "Add indexes for organization_id, project_id and session status.",
+      "Use unique constraints for idempotency and version numbers.",
+      "Use JSONB for workflow definitions and flexible metadata.",
+      "Never store raw API secrets.",
+      "Avoid storing sensitive document contents directly in PostgreSQL.",
+      "Use transactions for state-changing operations.",
+      "Enforce tenant ownership on every relevant query.",
+      "Evaluate PostgreSQL row-level security as defense in depth."
+    ]
+  },
+  "integrations": {
+    "storage": {
+      "provider": "Cloudflare R2",
+      "features": [
+        "Private bucket",
+        "Presigned uploads",
+        "Presigned downloads",
+        "Object metadata",
+        "File size validation",
+        "File type validation",
+        "Checksum verification",
+        "Retention and deletion"
+      ],
+      "security": [
+        "Never expose storage credentials.",
+        "Use short-lived signed URLs.",
+        "Restrict object access by tenant and session.",
+        "Do not trust client-supplied file MIME types alone.",
+        "Use malware scanning before processing uploaded files."
+      ]
+    },
+    "verification": {
+      "initial_provider": "MockVerificationProvider",
+      "interface": "VerificationProvider",
+      "operations": [
+        "verify_document",
+        "extract_document_data",
+        "verify_identity",
+        "verify_liveness",
+        "get_verification_status"
+      ],
+      "future_providers": "Add real providers through adapters after evaluating availability, pricing, regional coverage and regulatory requirements."
+    },
+    "email": {
+      "purpose": "Send OTP, onboarding notifications and account emails.",
+      "requirements": [
+        "Provider abstraction",
+        "Template support",
+        "Delivery status",
+        "Retry handling"
+      ]
+    },
+    "razorpay": {
+      "purpose": "EmbedKit platform billing.",
+      "api_operations": [
+        "Create order",
+        "Fetch payment",
+        "Create refund",
+        "Verify payment signature",
+        "Process webhook events"
+      ],
+      "payment_flow": [
+        "Authenticated organization requests subscription checkout.",
+        "Backend calculates the amount from the selected plan.",
+        "Backend creates Razorpay order.",
+        "Frontend opens Razorpay Checkout.",
+        "Razorpay returns payment details.",
+        "Backend verifies the payment signature.",
+        "Webhook provides independent payment confirmation.",
+        "Backend validates event authenticity.",
+        "Payment state is updated idempotently.",
+        "Subscription entitlements are activated after confirmed payment."
+      ],
+      "security": [
+        "Never trust frontend payment success alone.",
+        "Verify signatures on the backend.",
+        "Verify webhook signatures using the raw request body.",
+        "Deduplicate webhook event IDs.",
+        "Use database transactions.",
+        "Keep credentials in environment variables.",
+        "Never store card details.",
+        "Never activate subscriptions from unverified callbacks."
+      ]
+    }
+  },
+  "sdk": {
+    "packages": [
+      "@embedkit/core",
+      "@embedkit/react",
+      "@embedkit/js"
+    ],
+    "architecture": {
+      "core": "Framework-independent runtime and workflow renderer.",
+      "react": "React component and lifecycle wrapper.",
+      "javascript": "Vanilla JavaScript initialization API.",
+      "iframe": "Optional isolated rendering mode."
+    },
+    "api": {
+      "react_example": "import { EmbedKit } from '@embedkit/react';",
+      "component_props": [
+        "clientToken",
+        "environment",
+        "theme",
+        "onReady",
+        "onStepChange",
+        "onComplete",
+        "onError"
+      ],
+      "example": "function Onboarding() { return <EmbedKit clientToken={sessionToken} environment='sandbox' onComplete={(result) => console.log(result.status)} onError={(error) => console.error(error)} />; }"
+    },
+    "backend_session_creation": {
+      "endpoint": "POST /api/v1/sdk/sessions",
+      "authentication": "Merchant backend authenticates with a restricted project secret API key.",
+      "response": [
+        "session_id",
+        "client_token",
+        "expires_at",
+        "flow_version"
+      ],
+      "requirements": [
+        "Use short-lived signed session tokens.",
+        "Bind token to project and session.",
+        "Support token expiry.",
+        "Support origin restrictions.",
+        "Never place project secret keys in the browser.",
+        "Do not accept arbitrary flow IDs from untrusted browser requests."
+      ]
+    },
+    "runtime_features": [
+      "Initialize",
+      "Render workflow",
+      "Navigate between steps",
+      "Validate forms",
+      "Upload documents",
+      "Resume sessions",
+      "Handle errors",
+      "Emit lifecycle callbacks",
+      "Apply theme configuration",
+      "Support responsive layouts",
+      "Clean up event listeners on unmount"
+    ]
+  },
+  "api_design": {
+    "base_url": "/api/v1",
+    "endpoints": {
+      "auth": [
+        "POST /auth/register",
+        "POST /auth/login",
+        "POST /auth/refresh",
+        "POST /auth/logout",
+        "POST /auth/forgot-password"
+      ],
+      "organizations": [
+        "POST /organizations",
+        "GET /organizations",
+        "GET /organizations/{organization_id}",
+        "PATCH /organizations/{organization_id}",
+        "GET /organizations/{organization_id}/members"
+      ],
+      "projects": [
+        "POST /projects",
+        "GET /projects",
+        "GET /projects/{project_id}",
+        "PATCH /projects/{project_id}",
+        "DELETE /projects/{project_id}"
+      ],
+      "flows": [
+        "POST /projects/{project_id}/flows",
+        "GET /projects/{project_id}/flows",
+        "GET /flows/{flow_id}",
+        "PATCH /flows/{flow_id}",
+        "POST /flows/{flow_id}/validate",
+        "POST /flows/{flow_id}/publish",
+        "GET /flows/{flow_id}/versions",
+        "POST /flows/{flow_id}/rollback"
+      ],
+      "components": [
+        "GET /components",
+        "POST /components",
+        "GET /components/{component_id}",
+        "PATCH /components/{component_id}"
+      ],
+      "themes": [
+        "POST /projects/{project_id}/themes",
+        "GET /projects/{project_id}/themes",
+        "PATCH /themes/{theme_id}"
+      ],
+      "sdk": [
+        "POST /sdk/sessions",
+        "GET /sdk/sessions/{session_id}",
+        "POST /sdk/sessions/{session_id}/steps/{node_id}/complete",
+        "POST /sdk/sessions/{session_id}/resume"
+      ],
+      "storage": [
+        "POST /storage/presigned-upload",
+        "POST /storage/confirm-upload",
+        "POST /storage/presigned-download"
+      ],
+      "sessions": [
+        "GET /sessions",
+        "GET /sessions/{session_id}",
+        "GET /sessions/{session_id}/events"
+      ],
+      "webhooks": [
+        "POST /webhooks",
+        "GET /webhooks",
+        "PATCH /webhooks/{webhook_id}",
+        "GET /webhooks/{webhook_id}/deliveries",
+        "POST /webhooks/deliveries/{delivery_id}/retry"
+      ],
+      "analytics": [
+        "GET /analytics/overview",
+        "GET /analytics/funnel",
+        "GET /analytics/sessions",
+        "GET /analytics/providers"
+      ],
+      "billing": [
+        "GET /billing/plans",
+        "GET /billing/subscription",
+        "POST /billing/orders",
+        "POST /billing/verify-payment",
+        "GET /billing/payments",
+        "POST /billing/refunds",
+        "POST /billing/webhooks/razorpay"
+      ],
+      "health": [
+        "GET /health",
+        "GET /health/database",
+        "GET /health/redis",
+        "GET /health/storage"
+      ]
+    },
+    "api_requirements": [
+      "Use Pydantic schemas.",
+      "Use correct HTTP status codes.",
+      "Use consistent error response structures.",
+      "Implement pagination.",
+      "Implement filtering and sorting.",
+      "Add request correlation IDs.",
+      "Use idempotency keys for critical POST operations.",
+      "Apply authentication and authorization dependencies.",
+      "Generate OpenAPI documentation."
+    ]
+  },
+  "security": {
+    "authentication": [
+      "Argon2id password hashing",
+      "Short-lived access tokens",
+      "Secure refresh-token lifecycle",
+      "Token rotation",
+      "Session revocation"
+    ],
+    "authorization": [
+      "RBAC",
+      "Organization membership checks",
+      "Project-level authorization",
+      "Tenant isolation",
+      "Least privilege"
+    ],
+    "application_security": [
+      "Rate limiting",
+      "Input validation",
+      "Output encoding",
+      "CORS allowlisting",
+      "CSRF protection where applicable",
+      "Secure cookie configuration",
+      "Request size limits",
+      "SSRF protection",
+      "Audit logging",
+      "Secret management"
+    ],
+    "data_security": [
+      "TLS",
+      "Encryption at rest",
+      "Sensitive data masking",
+      "Private document storage",
+      "Retention policies",
+      "Data deletion workflows",
+      "Restricted PII access"
+    ],
+    "compliance_readiness": [
+      "Consent records",
+      "Data retention controls",
+      "Audit trails",
+      "Data access history",
+      "Configurable deletion policies",
+      "Privacy-by-design architecture"
+    ]
+  },
+  "algorithms_and_metrics": {
+    "algorithms": [
+      {
+        "name": "DAG cycle detection",
+        "use": "Workflow validation"
+      },
+      {
+        "name": "Topological sorting",
+        "use": "Workflow dependency ordering"
+      },
+      {
+        "name": "Rule evaluation",
+        "use": "Conditional execution"
+      },
+      {
+        "name": "State machine",
+        "use": "Session lifecycle"
+      },
+      {
+        "name": "Exponential backoff",
+        "use": "Webhook and provider retry"
+      },
+      {
+        "name": "Idempotency",
+        "use": "Duplicate request prevention"
+      },
+      {
+        "name": "Event aggregation",
+        "use": "Analytics calculations"
+      },
+      {
+        "name": "Version resolution",
+        "use": "Published workflow loading"
+      }
+    ],
+    "metrics": {
+      "sdk_initialization_time": "P50, P95 and P99",
+      "api_latency": "P50, P95 and P99",
+      "session_creation_success": "Successful session creations / total attempts",
+      "completion_rate": "Completed sessions / started sessions",
+      "abandonment_rate": "Abandoned sessions / started sessions",
+      "step_conversion": "Sessions completing a step / sessions reaching the step",
+      "webhook_success_rate": "Successful webhook deliveries / delivery attempts",
+      "provider_failure_rate": "Failed verification attempts / total attempts",
+      "integration_time": "Time from project creation to successful SDK integration"
+    },
+    "initial_targets": {
+      "sdk_initialization": "P95 under 1 second under controlled conditions",
+      "ordinary_api_latency": "P95 under 300ms under controlled conditions",
+      "cross_tenant_access": "Zero unauthorized access in authorization tests",
+      "session_operations": "Idempotent critical operations",
+      "webhooks": "Retry and deduplication support"
+    }
+  },
+  "testing": {
+    "backend": {
+      "unit_tests": [
+        "Entity validation",
+        "Service business rules",
+        "Repository behavior",
+        "State transitions",
+        "Workflow validation",
+        "Provider adapters",
+        "Payment signature verification"
+      ],
+      "integration_tests": [
+        "Database persistence",
+        "Authentication flow",
+        "Tenant isolation",
+        "Workflow publishing",
+        "Session execution",
+        "Object storage operations",
+        "Webhook processing",
+        "Razorpay test-mode integration"
+      ],
+      "edge_cases": [
+        "Duplicate requests",
+        "Expired tokens",
+        "Invalid transitions",
+        "Invalid workflow graphs",
+        "Concurrent session updates",
+        "Provider timeouts",
+        "Webhook duplication",
+        "Payment callback duplication",
+        "Unauthorized cross-tenant requests"
+      ]
+    },
+    "frontend": [
+      "Component tests",
+      "Form validation tests",
+      "Workflow editor tests",
+      "State management tests",
+      "API integration tests",
+      "Responsive layout tests",
+      "Accessibility tests"
+    ],
+    "sdk": [
+      "Initialization tests",
+      "Session token tests",
+      "Component rendering tests",
+      "Step navigation tests",
+      "Upload tests",
+      "Callback tests",
+      "Error handling tests",
+      "Cleanup tests"
+    ],
+    "e2e": [
+      "Register organization",
+      "Create project",
+      "Create workflow",
+      "Publish workflow",
+      "Create SDK session",
+      "Complete onboarding",
+      "Receive webhook",
+      "View analytics",
+      "Complete sandbox subscription payment"
+    ],
+    "load_testing": [
+      "Concurrent session creation",
+      "Workflow execution throughput",
+      "API response latency",
+      "Webhook delivery throughput",
+      "Database connection behavior"
+    ]
+  },
+  "repository_structure": {
+    "root": [
+      "apps/",
+      "packages/",
+      "backend/",
+      "infrastructure/",
+      "docs/",
+      "scripts/",
+      "docker-compose.yml",
+      ".env.example",
+      "README.md"
+    ],
+    "apps": {
+      "dashboard": {
+        "src": [
+          "app/",
+          "modules/",
+          "shared/",
+          "components/",
+          "hooks/",
+          "lib/",
+          "styles/",
+          "types/"
+        ]
+      },
+      "demo-merchant": {
+        "purpose": "Demonstrate SDK integration in a real merchant React application."
+      }
+    },
+    "packages": {
+      "embedkit-core": [
+        "src/runtime/",
+        "src/renderer/",
+        "src/components/",
+        "src/transport/",
+        "src/types/",
+        "src/utils/"
+      ],
+      "embedkit-react": [
+        "src/components/",
+        "src/hooks/",
+        "src/types/"
+      ],
+      "embedkit-js": [
+        "src/client/",
+        "src/loader/",
+        "src/types/"
+      ]
+    },
+    "backend": {
+      "structure": [
+        "app/core/",
+        "app/api/",
+        "app/domains/",
+        "app/infrastructure/",
+        "app/dependencies/",
+        "app/middleware/",
+        "app/workers/",
+        "migrations/",
+        "tests/"
+      ],
+      "domain_module_structure": [
+        "domain/entities/",
+        "domain/interfaces/",
+        "domain/exceptions/",
+        "application/services/",
+        "application/dto/",
+        "infrastructure/models/",
+        "infrastructure/repositories/",
+        "api/routes.py",
+        "api/schemas.py"
+      ]
+    }
+  },
+  "environment": {
+    "frontend": [
+      "VITE_API_BASE_URL",
+      "VITE_APP_ENV",
+      "VITE_SDK_BASE_URL"
+    ],
+    "backend": [
+      "APP_ENV",
+      "APP_SECRET_KEY",
+      "DATABASE_URL",
+      "REDIS_URL",
+      "JWT_SECRET_KEY",
+      "JWT_ACCESS_TOKEN_EXPIRE_MINUTES",
+      "JWT_REFRESH_TOKEN_EXPIRE_DAYS",
+      "CORS_ORIGINS",
+      "R2_ACCOUNT_ID",
+      "R2_ACCESS_KEY_ID",
+      "R2_SECRET_ACCESS_KEY",
+      "R2_BUCKET_NAME",
+      "R2_ENDPOINT_URL",
+      "RAZORPAY_KEY_ID",
+      "RAZORPAY_KEY_SECRET",
+      "RAZORPAY_WEBHOOK_SECRET",
+      "EMAIL_PROVIDER_API_KEY"
+    ],
+    "requirements": [
+      "Provide a complete .env.example.",
+      "Never commit real credentials.",
+      "Validate required environment variables at startup.",
+      "Use separate sandbox and production configurations.",
+      "Never expose backend-only variables through frontend build configuration."
+    ]
+  },
+  "deployment": {
+    "target": "Oracle Cloud Infrastructure",
+    "services": [
+      "Frontend static hosting",
+      "FastAPI backend",
+      "PostgreSQL",
+      "Redis",
+      "Worker process",
+      "Nginx reverse proxy"
+    ],
+    "requirements": [
+      "Create Dockerfiles.",
+      "Use multistage builds.",
+      "Use non-root containers.",
+      "Create Docker Compose for local development.",
+      "Configure health checks.",
+      "Configure persistent database storage.",
+      "Keep secrets outside container images.",
+      "Configure HTTPS.",
+      "Configure CI/CD using GitHub Actions.",
+      "Use database migrations during deployment.",
+      "Configure backup and recovery.",
+      "Add application monitoring."
+    ]
+  },
+  "implementation_phases": [
+    {
+      "phase": 0,
+      "name": "Foundation",
+      "deliverables": [
+        "Monorepo setup",
+        "React application",
+        "FastAPI application",
+        "PostgreSQL connection",
+        "Redis connection",
+        "Docker Compose",
+        "Alembic setup",
+        "Health endpoints",
+        "Logging",
+        "Pytest and Vitest setup"
+      ],
+      "exit_criteria": "All applications start successfully and health checks pass."
+    },
+    {
+      "phase": 1,
+      "name": "Authentication and tenancy",
+      "deliverables": [
+        "User model",
+        "Organization model",
+        "RBAC",
+        "JWT authentication",
+        "Tenant isolation",
+        "Login and registration UI"
+      ],
+      "exit_criteria": "Authentication and tenant authorization tests pass."
+    },
+    {
+      "phase": 2,
+      "name": "Project and component management",
+      "deliverables": [
+        "Project CRUD",
+        "Environment management",
+        "Component registry",
+        "Component schemas",
+        "Theme Studio"
+      ],
+      "exit_criteria": "Components and projects persist and validate correctly."
+    },
+    {
+      "phase": 3,
+      "name": "Flow Builder",
+      "deliverables": [
+        "React Flow canvas",
+        "Node registry",
+        "Node configuration",
+        "Graph persistence",
+        "Cycle detection",
+        "Workflow validation",
+        "Flow versioning"
+      ],
+      "exit_criteria": "A valid workflow can be created, saved, validated and published."
+    },
+    {
+      "phase": 4,
+      "name": "Runtime engine",
+      "deliverables": [
+        "Runtime interpreter",
+        "Node handlers",
+        "Session state machine",
+        "Conditional execution",
+        "Session persistence",
+        "Session resumption"
+      ],
+      "exit_criteria": "A published workflow executes correctly through a complete test session."
+    },
+    {
+      "phase": 5,
+      "name": "SDK",
+      "deliverables": [
+        "Framework-independent core",
+        "React wrapper",
+        "JavaScript wrapper",
+        "Secure session initialization",
+        "Embedded component rendering",
+        "Callbacks and error handling"
+      ],
+      "exit_criteria": "Demo merchant can embed and execute a published flow."
+    },
+    {
+      "phase": 6,
+      "name": "Verification and storage",
+      "deliverables": [
+        "Cloudflare R2 adapter",
+        "Presigned uploads",
+        "Mock verification provider",
+        "Provider adapter architecture",
+        "Verification history"
+      ],
+      "exit_criteria": "A customer can upload a test document and complete mock verification."
+    },
+    {
+      "phase": 7,
+      "name": "Webhooks and analytics",
+      "deliverables": [
+        "Domain events",
+        "Webhook delivery",
+        "Retry engine",
+        "Event tracking",
+        "Analytics dashboard"
+      ],
+      "exit_criteria": "Merchant receives verified lifecycle events and sees session metrics."
+    },
+    {
+      "phase": 8,
+      "name": "Razorpay billing",
+      "deliverables": [
+        "Subscription plans",
+        "Order creation",
+        "Checkout integration",
+        "Signature verification",
+        "Webhook handling",
+        "Payment history",
+        "Refund support"
+      ],
+      "exit_criteria": "Sandbox payments and subscription activation work correctly."
+    },
+    {
+      "phase": 9,
+      "name": "Production readiness",
+      "deliverables": [
+        "Security review",
+        "Performance testing",
+        "Load testing",
+        "CI/CD",
+        "OCI deployment",
+        "Monitoring",
+        "Documentation"
+      ],
+      "exit_criteria": "Application passes release checks and can be deployed to production."
+    }
+  ],
+  "coding_agent_instructions": {
+    "execution_mode": "Implement incrementally, not as one large code-generation operation.",
+    "mandatory_process": [
+      "Inspect the existing repository before modifying files.",
+      "Never overwrite existing working code without inspection.",
+      "Create and maintain a detailed README.",
+      "Document functional requirements.",
+      "Create LLD documentation for every domain.",
+      "Create Mermaid UML diagrams.",
+      "Document entities, responsibilities and dependencies.",
+      "Document algorithms and their complexity.",
+      "Define API contracts before implementing endpoints.",
+      "Create database migrations.",
+      "Write unit tests alongside implementation.",
+      "Write integration tests for external boundaries.",
+      "Run tests after each implementation phase.",
+      "Resolve errors before proceeding.",
+      "Keep frontend and backend contracts synchronized.",
+      "Use realistic seeded demo data.",
+      "Avoid hardcoded dashboard metrics.",
+      "Avoid fake API success responses in production code.",
+      "Keep mock providers isolated to sandbox and testing.",
+      "Use structured logging.",
+      "Maintain backward-compatible API and SDK versioning.",
+      "Update documentation after each phase."
+    ],
+    "quality_gates": [
+      "No circular domain dependencies.",
+      "No business logic inside API route handlers.",
+      "No database queries directly inside frontend components.",
+      "No direct external provider calls inside domain entities.",
+      "No hardcoded credentials.",
+      "No unvalidated workflow execution.",
+      "No cross-tenant data access.",
+      "No unverified payment activation.",
+      "No unbounded retry loops.",
+      "No arbitrary code execution from workflow configuration.",
+      "No unnecessary frontend abstraction.",
+      "No inaccessible interactive controls."
+    ],
+    "required_documentation": [
+      "README.md",
+      "docs/PRD.md",
+      "docs/ARCHITECTURE.md",
+      "docs/FRONTEND_DESIGN.md",
+      "docs/BACKEND_LLD.md",
+      "docs/DATABASE.md",
+      "docs/API_SPECIFICATION.md",
+      "docs/WORKFLOW_ENGINE.md",
+      "docs/SDK_INTEGRATION.md",
+      "docs/SECURITY.md",
+      "docs/TESTING.md",
+      "docs/DEPLOYMENT.md"
+    ],
+    "phase_completion_report": [
+      "Implemented functionality",
+      "Files created or modified",
+      "Architecture decisions",
+      "Database changes",
+      "API endpoints",
+      "Tests executed",
+      "Test results",
+      "Known limitations",
+      "Next implementation phase"
+    ]
+  },
+  "final_acceptance_criteria": [
+    "An organization can register and log in.",
+    "An organization can create projects.",
+    "A designer can create a visual onboarding flow.",
+    "The system validates the workflow graph.",
+    "A designer can customize embedded themes.",
+    "A published workflow has an immutable version.",
+    "A developer can create a secure SDK session.",
+    "A merchant can embed the SDK in React.",
+    "A customer can complete the onboarding flow.",
+    "The runtime persists session progress.",
+    "Mock verification works.",
+    "Documents can be uploaded securely to R2.",
+    "Webhook events are delivered and deduplicated.",
+    "Analytics reflects real recorded events.",
+    "Razorpay sandbox payments work.",
+    "Authentication and tenant isolation tests pass.",
+    "The complete project can run locally with Docker Compose.",
+    "The project can be deployed using the OCI deployment setup.",
+    "Documentation explains architecture and implementation."
+  ]
+}

@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+:root {
+  --ek-bg: #ffffff;
+  --ek-bg-secondary: #f7f8fa;
+  --ek-text-primary: #111827;
+  --ek-text-secondary: #6b7280;
+  --ek-border: #e5e7eb;
+  --ek-accent: #2563eb;
+  --ek-success: #15803d;
+  --ek-warning: #d97706;
+  --ek-danger: #dc2626;
+  --ek-radius-sm: 4px;
+  --ek-radius-md: 6px;
+  --ek-radius-lg: 8px;
+  --ek-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ek-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--ek-bg);
+  color: var(--ek-text-primary);
+  font-family: var(--ek-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono {
+  font-family: var(--ek-font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* React Flow minimalist Swiss customization */
+.react-flow__node {
+  font-family: var(--ek-font-sans);
+}
+
+.react-flow__edge-path {
+  stroke: #9ca3af;
+  stroke-width: 1.5;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #2563eb;
+  stroke-width: 2;
+}
+
+.react-flow__controls {
+  box-shadow: none !important;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  color: #111827 !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #f7f8fa !important;
+}
+
+.react-flow__minimap {
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  box-shadow: none !important;
+}
